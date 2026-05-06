@@ -8,8 +8,10 @@
 </head>
 <body>
 	<div class="page-shell">
+		<!-- Top navigation / header section -->
 		<header class="topbar">
 			<div class="brand-block">
+				<!-- Mobile menu button shown only on small screens -->
 				<button class="icon-button mobile-only" id="mobileMenuButton" aria-label="Open menu" type="button">
 					<span></span>
 					<span></span>
@@ -22,12 +24,14 @@
 				</div>
 			</div>
 
+			<!-- Desktop navigation links -->
 			<nav class="desktop-nav" aria-label="Primary">
 				<a href="#">menu 1</a>
 				<a href="#">menu 2</a>
 				<a href="#">menu 3</a>
 			</nav>
 
+			<!-- Search and view controls -->
 			<div class="topbar-actions">
 				<label class="search-box" aria-label="Search">
 					<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -41,7 +45,9 @@
 			</div>
 		</header>
 
+		<!-- Main workspace: sidebar + content area -->
 		<main class="workspace">
+			<!-- Filter sidebar / mobile drawer -->
 			<aside class="sidebar" id="sidebar">
 				<div class="sidebar-header">
 					<h2>Filter</h2>
@@ -67,6 +73,7 @@
 				</div>
 			</aside>
 
+			<!-- Data list panel -->
 			<section class="content-panel">
 				<div class="content-toolbar">
 					<div>
@@ -92,6 +99,7 @@
 
 				<div class="list" id="dataList" aria-live="polite"></div>
 
+				<!-- Pagination controls -->
 				<footer class="pagination">
 					<button type="button" aria-label="Previous page">‹</button>
 					<button type="button" class="is-active" aria-current="page">1</button>
@@ -102,6 +110,7 @@
 		</main>
 	</div>
 
+	<!-- Dark overlay behind sidebar on mobile -->
 	<div class="mobile-backdrop" id="backdrop" hidden></div>
 
 	<script src="script.js"></script>

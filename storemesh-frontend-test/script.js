@@ -1,3 +1,4 @@
+// Mock data used to render the list
 const data = [
 	{ reference: 'SM-1042', customer: 'Northwind Co.', status: 'Open', updated: 'Today', category: 'orders' },
 	{ reference: 'SM-1038', customer: 'Blue Harbor', status: 'Pending', updated: 'Yesterday', category: 'shipping' },
@@ -9,18 +10,21 @@ const data = [
 	{ reference: 'SM-0998', customer: 'Summit Retail', status: 'Pending', updated: 'Last week', category: 'shipping' },
 ];
 
+// Sort order for the priority option
 const priorityOrder = {
 	open: 0,
 	pending: 1,
 	closed: 2,
 };
 
+// Map status values to CSS class names
 const statusClassMap = {
 	open: 'is-open',
 	pending: 'is-pending',
 	closed: 'is-closed',
 };
 
+// Cache DOM elements once for easier access
 const elements = {
 	list: document.getElementById('dataList'),
 	searchInput: document.getElementById('searchInput'),
@@ -33,10 +37,12 @@ const elements = {
 	closeSidebarButton: document.getElementById('closeSidebarButton'),
 };
 
+// Normalize text for safe comparisons
 function normalize(text) {
 	return text.toLowerCase().trim();
 }
 
+// Read the current filter values from the UI
 function getFilters() {
 	return {
 		query: normalize(elements.searchInput.value),
@@ -46,6 +52,7 @@ function getFilters() {
 	};
 }
 
+// Check whether a row matches the search text
 function matchesSearch(item, query) {
 	if (!query) {
 		return true;
@@ -54,6 +61,7 @@ function matchesSearch(item, query) {
 	return [item.reference, item.customer, item.status].some((value) => normalize(value).includes(query));
 }
 
+// Check all filter conditions together
 function matchesFilters(item, filters) {
 	const matchesCategory = filters.category === 'all' || item.category === filters.category;
 	const matchesStatus = filters.status === 'all' || normalize(item.status) === filters.status;
@@ -61,6 +69,7 @@ function matchesFilters(item, filters) {
 	return matchesSearch(item, filters.query) && matchesCategory && matchesStatus;
 }
 
+// Return a new sorted array without mutating the original data
 function sortItems(items, sortBy) {
 	return [...items].sort((left, right) => {
 		if (sortBy === 'oldest') {
@@ -75,10 +84,12 @@ function sortItems(items, sortBy) {
 	});
 }
 
+// Build the CSS class for the status badge
 function getStatusClass(status) {
 	return statusClassMap[normalize(status)] || '';
 }
 
+// Create one HTML row for the list
 function renderItem(item) {
 	return `
 		<article class="list-item">
@@ -90,6 +101,7 @@ function renderItem(item) {
 	`;
 }
 
+// Filter, sort, and render the list
 function renderList() {
 	const filters = getFilters();
 	const visibleItems = sortItems(data.filter((item) => matchesFilters(item, filters)), filters.sortBy);
@@ -99,6 +111,7 @@ function renderList() {
 		: '<div class="list-item"><div class="customer">No records found.</div></div>';
 }
 
+// Mobile sidebar open / close actions
 function openSidebar() {
 	elements.sidebar.classList.add('is-open');
 	elements.backdrop.hidden = false;
@@ -109,6 +122,7 @@ function closeSidebar() {
 	elements.backdrop.hidden = true;
 }
 
+// Wire up events
 elements.searchInput.addEventListener('input', renderList);
 elements.categorySelect.addEventListener('change', renderList);
 elements.statusSelect.addEventListener('change', renderList);

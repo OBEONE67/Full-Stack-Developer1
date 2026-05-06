@@ -2,6 +2,7 @@
 	box-sizing: border-box;
 }
 
+/* Theme tokens: colors, shadow, and shared surface values */
 :root {
 	--bg: #f4f4f1;
 	--panel: #ffffff;
@@ -31,6 +32,7 @@ button, input, select {
 	font: inherit;
 }
 
+/* Shell and top header layout */
 .page-shell {
 	width: min(1200px, calc(100vw - 32px));
 	margin: 20px auto;
@@ -99,6 +101,7 @@ button, input, select {
 	gap: 10px;
 }
 
+/* Search / selector / action buttons */
 .search-box {
 	display: flex;
 	align-items: center;
@@ -147,6 +150,7 @@ button, input, select {
 	padding: 8px 12px;
 }
 
+/* Small grid icon for the desktop action button */
 .grid-icon {
 	width: 16px;
 	height: 16px;
@@ -181,6 +185,7 @@ button, input, select {
 		radial-gradient(circle 3px at 13px 13px, #000 98%, transparent) 50% 50%/50% 50%;
 }
 
+/* Main page split: sidebar + content panel */
 .workspace {
 	display: grid;
 	grid-template-columns: 260px 1fr;
@@ -229,6 +234,7 @@ button, input, select {
 	padding: 4px 0;
 }
 
+/* Content area and toolbar */
 .content-panel {
 	padding: 20px;
 	background: rgba(255,255,255,0.7);
@@ -263,6 +269,7 @@ button, input, select {
 	border-radius: 14px;
 }
 
+/* Table-like list rows */
 .list-header,
 .list-item {
 	display: grid;
@@ -301,6 +308,7 @@ button, input, select {
 	color: var(--muted);
 }
 
+/* Status badge colors */
 .status-pill {
 	width: fit-content;
 	padding: 6px 10px;
@@ -349,6 +357,7 @@ button, input, select {
 	border-color: #2c2a25;
 }
 
+/* Utility classes */
 .mobile-only {
 	display: none;
 }
@@ -360,6 +369,7 @@ button, input, select {
 	z-index: 20;
 }
 
+/* Responsive layout for tablets and phones */
 @media (max-width: 900px) {
 	.page-shell {
 		width: min(100vw, calc(100vw - 16px));
