@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Storemesh Layout Test</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="page-shell">
+		<header class="topbar">
+			<div class="brand-block">
+				<button class="icon-button mobile-only" id="mobileMenuButton" aria-label="Open menu" type="button">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+				<div class="brand-mark" aria-hidden="true">◆</div>
+				<div>
+					<div class="brand-name">Storemesh</div>
+					<div class="brand-subtitle">Logistics Dashboard</div>
+				</div>
+			</div>
+
+			<nav class="desktop-nav" aria-label="Primary">
+				<a href="#">menu 1</a>
+				<a href="#">menu 2</a>
+				<a href="#">menu 3</a>
+			</nav>
+
+			<div class="topbar-actions">
+				<label class="search-box" aria-label="Search">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-1.2 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+					<input type="search" id="searchInput" placeholder="Search" />
+				</label>
+				<button class="icon-button desktop-only" id="viewToggleButton" type="button" aria-label="Toggle view">
+					<span class="grid-icon" aria-hidden="true"></span>
+				</button>
+			</div>
+		</header>
+
+		<main class="workspace">
+			<aside class="sidebar" id="sidebar">
+				<div class="sidebar-header">
+					<h2>Filter</h2>
+					<button class="ghost-button mobile-only" id="closeSidebarButton" type="button">Close</button>
+				</div>
+				<div class="filter-card">
+					<label for="categorySelect">Category</label>
+					<select id="categorySelect">
+						<option value="all">All</option>
+						<option value="orders">Orders</option>
+						<option value="shipping">Shipping</option>
+						<option value="warehouse">Warehouse</option>
+					</select>
+				</div>
+				<div class="filter-card">
+					<label for="statusSelect">Status</label>
+					<select id="statusSelect">
+						<option value="all">All</option>
+						<option value="open">Open</option>
+						<option value="pending">Pending</option>
+						<option value="closed">Closed</option>
+					</select>
+				</div>
+			</aside>
+
+			<section class="content-panel">
+				<div class="content-toolbar">
+					<div>
+						<p class="eyebrow">Data</p>
+						<h1>List</h1>
+					</div>
+					<label class="sort-box" aria-label="Sort by">
+						<span>Sort by</span>
+						<select id="sortSelect">
+							<option value="latest">Latest</option>
+							<option value="oldest">Oldest</option>
+							<option value="priority">Priority</option>
+						</select>
+					</label>
+				</div>
+
+				<div class="list-header desktop-only">
+					<span>Reference</span>
+					<span>Customer</span>
+					<span>Status</span>
+					<span>Updated</span>
+				</div>
+
+				<div class="list" id="dataList" aria-live="polite"></div>
+
+				<footer class="pagination">
+					<button type="button" aria-label="Previous page">‹</button>
+					<button type="button" class="is-active" aria-current="page">1</button>
+					<button type="button">2</button>
+					<button type="button" aria-label="Next page">›</button>
+				</footer>
+			</section>
+		</main>
+	</div>
+
+	<div class="mobile-backdrop" id="backdrop" hidden></div>
+
+	<script src="script.js"></script>
+</body>
+</html>
